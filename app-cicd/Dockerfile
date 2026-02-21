@@ -6,7 +6,7 @@ COPY checkstyle.xml ./
 COPY src ./src
 RUN mvn -B -DskipTests package
 
-FROM public.ecr.aws/docker/library/eclipse-temurin:17-jre-alpine
+FROM public.ecr.aws/docker/library/eclipse-temurin:25-jre-alpine
 RUN addgroup --system app && adduser --system --ingroup app app
 USER app
 WORKDIR /home/app
